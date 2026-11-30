@@ -74,11 +74,12 @@ tr:nth-child(even) td{background:var(--lavbg)}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">✦ <b>Technovation</b> Guide</div><button id="restart" style="display:none" onclick="restart()">↺ Start over</button></div>
+<div class="top"><div class="logo">✦ <b>GirlBytes</b> × Technovation Guide</div><button id="restart" style="display:none" onclick="restart()">↺ Start over</button></div>
 <div class="wrap">
 
 <section class="view on" id="v-welcome">
   <div class="hero">
+    <p style="font-weight:700;color:var(--purple);margin-bottom:8px">💜 GirlBytes Club</p>
     <h1>Ready to <span>submit to Technovation</span>?</h1>
     <p>Answer two quick questions and we’ll show you your division, your track, exactly what to submit, how judges score it, and guides you can download.</p>
     <button class="btn" onclick="show('v-age')">Let’s go →</button>
@@ -191,7 +192,7 @@ function renderResult(){
   const d=DIV[st.age],t=TRK[st.team];
   document.getElementById('rTitle').textContent=`${d.e} You’re in the ${d.n} Division · ${t.n}`;
   document.getElementById('rSub').textContent=`Oldest team member is ${d.ages} on August 1, 2027. ${t.d}`;
-  document.getElementById('rPills').innerHTML=`<span class="pill">${d.n} Division</span><span class="pill acc">${t.n}</span><span class="pill">Team of 1–5</span>`;
+  document.getElementById('rPills').innerHTML=`<span class="pill">${d.n} Division</span><span class="pill acc">${t.n}</span><span class="pill">Team of 1–5</span><span class="pill">Club: GirlBytes</span>`;
   renderTabs();
 }
 function renderTabs(){
