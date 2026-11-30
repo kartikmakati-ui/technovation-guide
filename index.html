@@ -1,219 +1,330 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Technovation Submission Guide</title>
+<title>Technovation Challenge 2027: Submission Guide</title>
 <style>
-:root{--pink:#a98be6;--hot:#8a4fd0;--lav:#c9b6f2;--lavlt:#efe8fb;--purple:#7b3fc4;--deep:#4a1f7a;--white:#fff;--ink:#3b2457}
+:root{--lav:#c9b6f2;--lavlt:#f1ebfc;--lavbg:#f8f5fe;--purple:#7b3fc4;--deep:#3f1d6e;--ink:#32224d;--accent:#b79af0}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#ffffff 0%,#f3edff 60%,#fdf5fb 100%);min-height:100vh}
-header{text-align:center;padding:28px 16px 10px}
-header h1{margin:0;font-size:clamp(28px,4.5vw,46px);color:var(--deep)}
-header h1 span{background:linear-gradient(90deg,var(--hot),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:6px 0 0;color:var(--purple);font-size:18px}
-.toggle{display:inline-flex;background:var(--white);border-radius:40px;padding:5px;margin:16px 0 4px;box-shadow:0 4px 16px #7b3fc426}
-.toggle button{border:0;background:none;font:600 17px inherit;font-family:inherit;padding:10px 28px;border-radius:30px;cursor:pointer;color:var(--purple)}
-.toggle button.on{background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff}
-.progress{max-width:900px;margin:10px auto 0;padding:0 16px}
-.bar{height:12px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:inset 0 1px 4px #7b3fc433}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .4s}
-.progress small{display:block;text-align:right;color:var(--purple);margin-top:4px;font-weight:600}
-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 16px}
-nav button{border:2px solid var(--lav);background:#fff;color:var(--purple);font:600 16px inherit;font-family:inherit;padding:10px 18px;border-radius:30px;cursor:pointer;transition:.2s}
-nav button:hover{transform:translateY(-2px);border-color:var(--pink)}
-nav button.on{background:var(--purple);border-color:var(--purple);color:#fff}
-main{max-width:900px;margin:0 auto;padding:0 16px 80px}
-.panel{display:none;animation:in .35s}
-.panel.on{display:block}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff 0%,var(--lavbg) 55%,#efe7fb 100%);min-height:100vh}
+a{color:var(--purple)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:#fff;box-shadow:0 2px 14px #7b3fc41f;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:20px;color:var(--deep)}.logo b{color:var(--purple)}
+.top button{border:2px solid var(--lav);background:#fff;color:var(--purple);font:600 14px inherit;font-family:inherit;padding:8px 16px;border-radius:20px;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:30px 18px 90px}
+.view{display:none;animation:in .35s}.view.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hero{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border-radius:24px;padding:26px 30px;margin-bottom:18px;box-shadow:0 10px 30px #7b3fc440}
-.hero h2{margin:0 0 6px;font-size:30px}
-.hero p{margin:0;font-size:18px;opacity:.95}
-.card{background:#fff;border-radius:18px;margin-bottom:14px;box-shadow:0 4px 18px #7b3fc41f;overflow:hidden;border-left:8px solid var(--pink)}
-.card>button{width:100%;text-align:left;border:0;background:none;padding:18px 22px;font:700 19px inherit;font-family:inherit;color:var(--deep);cursor:pointer;display:flex;align-items:center;gap:12px}
-.card>button::after{content:"+";margin-left:auto;font-size:26px;color:var(--hot);transition:.25s}
-.card.open>button::after{transform:rotate(45deg)}
-.card .body{display:none;padding:0 22px 20px;font-size:17px;line-height:1.55}
-.card.open .body{display:block}
+.hero{text-align:center;padding:40px 10px 10px}
+.hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 10px;color:var(--deep)}
+.hero h1 span{background:linear-gradient(90deg,var(--purple),#a27bea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:19px;max-width:640px;margin:0 auto 22px;color:#5a4680}
+.btn{border:0;background:linear-gradient(90deg,var(--purple),#9a6ee0);color:#fff;font:700 18px inherit;font-family:inherit;padding:14px 34px;border-radius:32px;cursor:pointer;box-shadow:0 6px 18px #7b3fc44d;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--purple);border:2px solid var(--lav);box-shadow:none}
+.steps{display:flex;justify-content:center;gap:10px;margin-bottom:24px}
+.steps i{width:46px;height:8px;border-radius:6px;background:var(--lav)}.steps i.on{background:var(--purple)}
+h2.q{text-align:center;font-size:32px;color:var(--deep);margin:0 0 6px}
+p.sub{text-align:center;color:#5a4680;font-size:17px;margin:0 0 26px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.choice{background:#fff;border:3px solid transparent;border-radius:22px;padding:28px 22px;text-align:center;cursor:pointer;box-shadow:0 6px 22px #7b3fc41f;transition:.2s;font-family:inherit;color:var(--ink)}
+.choice:hover{border-color:var(--purple);transform:translateY(-4px)}
+.choice .em{font-size:46px}.choice h3{margin:8px 0 4px;font-size:24px;color:var(--deep)}.choice p{margin:0;color:#5a4680}
+.banner{background:linear-gradient(135deg,var(--deep),var(--purple));color:#fff;border-radius:24px;padding:26px 30px;margin-bottom:20px;box-shadow:0 10px 30px #3f1d6e40}
+.banner h2{margin:0 0 4px;font-size:30px}.banner p{margin:0;font-size:17px;opacity:.93}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pill{background:#ffffff26;border:1px solid #ffffff55;border-radius:20px;padding:6px 16px;font-weight:600;font-size:15px}
+.pill.acc{background:var(--accent);border-color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+nav button{border:2px solid var(--lav);background:#fff;color:var(--purple);font:600 15px inherit;font-family:inherit;padding:9px 16px;border-radius:26px;cursor:pointer}
+nav button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.tab{animation:in .3s}
+.card{background:#fff;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 16px #7b3fc41a;border-left:7px solid var(--lav);overflow:hidden}
 .card.new{border-left-color:var(--purple)}
-.tag{font-size:12px;background:var(--lavlt);color:var(--purple);padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:.5px}
-.tag.n{background:var(--hot);color:#fff}
-.limit{display:inline-block;background:var(--lavlt);color:var(--purple);border-radius:20px;padding:4px 12px;font-weight:700;font-size:14px;margin-bottom:8px}
-ul{padding-left:22px;margin:6px 0}
-li{margin:5px 0}
-.tip{background:#f6f0ff;border:2px dashed var(--pink);border-radius:14px;padding:12px 16px;margin-top:12px}
-.tip b{color:var(--hot)}
-.say{background:var(--lavlt);border-radius:14px;padding:12px 16px;margin-top:12px;font-style:italic}
-.say b{font-style:normal;color:var(--purple)}
-table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border-radius:14px;overflow:hidden}
-th{background:var(--purple);color:#fff;text-align:left;padding:10px}
-td{padding:9px 10px;border-bottom:1px solid var(--lavlt)}
-tr:nth-child(even) td{background:#faf6ff}
-.chk{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:10px;cursor:pointer;box-shadow:0 3px 12px #7b3fc418;transition:.2s;font-size:17px}
-.chk:hover{transform:translateX(4px)}
-.chk input{width:24px;height:24px;accent-color:var(--hot);flex:none;margin-top:2px}
-.chk.done{background:var(--lavlt);text-decoration:line-through;color:#8c76b3}
-.chk small{display:block;text-decoration:none;color:var(--purple);font-size:14px}
-.step-btns{display:flex;justify-content:space-between;margin-top:22px}
-.step-btns button{border:0;background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;font:700 17px inherit;font-family:inherit;padding:12px 26px;border-radius:30px;cursor:pointer;box-shadow:0 5px 16px #7b3fc44d}
-.step-btns button:disabled{opacity:.3;cursor:default}
-.hide{display:none!important}
-.timer{font-size:56px;font-weight:800;color:var(--hot);text-align:center}
-.confetti{position:fixed;top:-20px;font-size:26px;animation:fall 3s linear forwards;pointer-events:none;z-index:9}
+.card>button{width:100%;text-align:left;border:0;background:none;padding:16px 20px;font:700 18px inherit;font-family:inherit;color:var(--deep);cursor:pointer;display:flex;gap:10px;align-items:center}
+.card>button::after{content:"+";margin-left:auto;font-size:24px;color:var(--purple);transition:.25s}
+.card.open>button::after{transform:rotate(45deg)}
+.card .body{display:none;padding:0 20px 18px;font-size:16.5px;line-height:1.55}.card.open .body{display:block}
+.tag{font-size:12px;background:var(--lavlt);color:var(--purple);padding:3px 10px;border-radius:20px;font-weight:700}
+.tag.n{background:var(--accent);color:#fff}
+ul{padding-left:22px;margin:6px 0}li{margin:5px 0}
+.tip{background:var(--lavlt);border:2px dashed var(--purple);border-radius:12px;padding:11px 15px;margin-top:12px}
+.say{background:#fff;border:1px solid var(--lav);border-radius:12px;padding:11px 15px;margin-top:12px;font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border-radius:12px;overflow:hidden;margin:8px 0}
+th{background:var(--purple);color:#fff;text-align:left;padding:9px}td{padding:8px 9px;border-bottom:1px solid var(--lavlt)}
+tr:nth-child(even) td{background:var(--lavbg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.dl{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 16px #7b3fc41a;display:flex;flex-direction:column;gap:8px}
+.dl h4{margin:0;font-size:18px;color:var(--deep)}.dl p{margin:0;color:#5a4680;font-size:15px;flex:1}
+.dl button,.dl a{align-self:flex-start;border:0;background:var(--purple);color:#fff;text-decoration:none;font:600 14px inherit;font-family:inherit;padding:9px 18px;border-radius:20px;cursor:pointer}
+.dl a.alt{background:#fff;color:var(--purple);border:2px solid var(--lav)}
+.bar{height:12px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:inset 0 1px 4px #7b3fc433;margin-bottom:4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),#a27bea);transition:width .4s}
+.chk{display:flex;gap:12px;background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:9px;cursor:pointer;box-shadow:0 3px 10px #7b3fc418;font-size:16.5px}
+.chk input{width:22px;height:22px;accent-color:var(--purple);flex:none}
+.chk.done{background:var(--lavlt);color:#8c76b3}.chk.done span{text-decoration:line-through}
+.chk small{display:block;color:var(--purple);font-size:13px}
+.timer{font-size:52px;font-weight:800;color:var(--purple);text-align:center}
+.cf{position:fixed;top:-20px;font-size:26px;animation:fall 3s linear forwards;pointer-events:none;z-index:9}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.note{background:#efe7fb;border:2px solid #c9b6f2;border-radius:12px;padding:12px 16px;margin:10px 0}
+.heart{background:var(--lavlt);border-radius:16px;padding:16px 20px;margin:12px 0;border:1px solid var(--lav)}
+.scale{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.scale span{background:#fff;border:2px solid var(--lav);border-radius:12px;padding:6px 12px;font-size:14px}.scale b{color:var(--purple)}
+@media print{.top,nav,.btn{display:none}}
 </style>
 </head>
 <body>
-<header>
-  <h1>✨ <span>Technovation Submission Guide</span> ✨</h1>
-  <p>Let's walk through everything you need to submit your project!</p>
-  <div class="toggle" role="tablist">
-    <button id="bJ" class="on" onclick="setDiv('junior')">🌸 Junior Division</button>
-    <button id="bS" onclick="setDiv('senior')">💜 Senior Division</button>
+<div class="top"><div class="logo">✦ <b>Technovation</b> Guide</div><button id="restart" style="display:none" onclick="restart()">↺ Start over</button></div>
+<div class="wrap">
+
+<section class="view on" id="v-welcome">
+  <div class="hero">
+    <h1>Ready to <span>submit to Technovation</span>?</h1>
+    <p>Answer two quick questions and we’ll show you your division, your track, exactly what to submit, how judges score it, and guides you can download.</p>
+    <button class="btn" onclick="show('v-age')">Let’s go →</button>
   </div>
-</header>
-<div class="progress"><div class="bar"><i id="fill"></i></div><small id="pct">0% ready to submit</small></div>
-<nav id="nav"></nav>
-<main id="main"></main>
+</section>
+
+<section class="view" id="v-age">
+  <div class="steps"><i class="on"></i><i></i></div>
+  <h2 class="q">How old will the oldest team member be on August 1, 2027?</h2>
+  <p class="sub">Your division is based on the age of the <b>oldest</b> member of your team.</p>
+  <div class="choices">
+    <button class="choice" onclick="pickAge('beginner')"><div class="em">🌱</div><h3>8 – 12</h3><p>Beginner Division</p></button>
+    <button class="choice" onclick="pickAge('junior')"><div class="em">🌸</div><h3>13 – 15</h3><p>Junior Division</p></button>
+    <button class="choice" onclick="pickAge('senior')"><div class="em">💜</div><h3>16 – 18</h3><p>Senior Division</p></button>
+  </div>
+</section>
+
+<section class="view" id="v-team">
+  <div class="steps"><i class="on"></i><i class="on"></i></div>
+  <h2 class="q">Who is on your team?</h2>
+  <p class="sub">Technovation places teams into a track automatically, based on team composition.</p>
+  <div class="choices">
+    <button class="choice" onclick="pickTeam('girls')"><div class="em">👩‍💻</div><h3>Girls only</h3><p>No boys on my team</p></button>
+    <button class="choice" onclick="pickTeam('coed')"><div class="em">🤝</div><h3>Boys and girls</h3><p>My team includes boys</p></button>
+  </div>
+  <p class="sub" style="margin-top:20px"><button class="btn ghost" onclick="show('v-age')">← Back</button></p>
+</section>
+
+<section class="view" id="v-result">
+  <div class="banner">
+    <h2 id="rTitle"></h2><p id="rSub"></p>
+    <div class="pills" id="rPills"></div>
+  </div>
+  <nav id="tabs"></nav>
+  <div id="tabBody"></div>
+</section>
+
+</div>
 
 <script>
-let div='junior', cur=0;
-const S=(id,title,html)=>({id,title,html});
+const st={age:null,team:null,tab:'overview'};
+const DIV={beginner:{n:'Beginner',e:'🌱',ages:'8–12'},junior:{n:'Junior',e:'🌸',ages:'13–15'},senior:{n:'Senior',e:'💜',ages:'16–18'}};
+const TRK={girls:{n:'Girls Track',d:'A team with only girls.'},coed:{n:'Co-ed Track',d:'A team that includes boys.'}};
+const RUBRIC='https://technovationchallenge.org/curriculum/judging-rubric/';
+const SITE='https://technovationchallenge.org/';
+const LINKS={junior:'https://technovationchallenge.org/junior-rubric/',senior:'https://technovationchallenge.org/senior-rubric/',beginner:RUBRIC};
 
-function card(title,body,opts={}){
-  return `<div class="card ${opts.isNew?'new':''}"><button onclick="this.parentNode.classList.toggle('open')">${title} ${opts.isNew?'<span class="tag n">NEW</span>':''}</button><div class="body">${body}</div></div>`;
-}
-const say=t=>`<div class="say"><b>Say it like this:</b> “${t}”</div>`;
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));document.getElementById('restart').style.display=id==='v-welcome'?'none':'';window.scrollTo(0,0)}
+function pickAge(a){st.age=a;show('v-team')}
+function pickTeam(t){st.team=t;st.tab='overview';renderResult();show('v-result')}
+function restart(){st.age=st.team=null;show('v-welcome')}
+
+const card=(t,b,n)=>`<div class="card ${n?'new':''}"><button onclick="this.parentNode.classList.toggle('open')">${t}${n?' <span class="tag n">NEW</span>':''}</button><div class="body">${b}</div></div>`;
 const tip=t=>`<div class="tip"><b>💡 Tip:</b> ${t}</div>`;
+const say=t=>`<div class="say"><b>Say it like this:</b> “${t}”</div>`;
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const strip=s=>s.replace(/<[^>]+>/g,'');
 
-function sections(){
-  const sr=div==='senior';
+/* ---------- data (video + written follow the official 2026-27 rubrics) ---------- */
+function videoItems(){
+  const sr=st.age==='senior';
   return [
-  S('join','Getting Started',`
-    <div class="hero"><h2>How to Participate 🌟</h2><p>Everything you need to submit to the Technovation Challenge. Items tagged <span class="tag n">NEW</span> changed for 2027. Always review your division’s judging rubric too!</p></div>
-    ${card('1. Register as part of a team','<ul><li>Teams have <b>1–5 members</b>.</li><li>Each team goes into a track and a division.</li></ul><b>Tracks (automatic):</b><ul><li>Girls</li><li>Co-ed</li></ul><b>Divisions (automatic, by the oldest member’s age on Aug 1, 2027):</b><table><tr><th>Division</th><th>Age on Aug 1, 2027</th></tr><tr><td>Beginner</td><td>8–12</td></tr><tr><td>Junior</td><td>13–15</td></tr><tr><td>Senior</td><td>16–18</td></tr></table>',{isNew:true})}
-    ${card('2. Every member completes their own profile','<ul><li>Name</li><li>Parental consent form</li><li>Age the member will be on August 1, 2027</li><li>Location</li><li>Media consent form <span class="tag">OPTIONAL</span></li><li>Chapter, Site, Club/Class selection (if applicable)</li></ul>'+tip('Members under 16 on Aug 1, 2027 must have <b>parental approval on file</b> before entering anything identifiable (full name, photo, location details) in their profile or submission.'))}
-    ${card('3. Submit all required materials for your division','<ul><li>You submit everything required for your division, <b>no matter which track</b> you are in.</li><li>Requirements for each division are in the next sections. Also read the judging rubric.</li></ul>')}
-    ${card('4. Language requirements','<ul><li><b>All written items</b> (project description, project development, learning reflection, business canvas) must be in <b>English</b>.</li><li><b>Video:</b> speak any language. Subtitles are <b>required</b> if not English, and highly recommended even if English.</li><li>Buttons, logos and labels in your project can be in other languages.</li></ul>'+tip('Judges only score materials that are in English or have English subtitles!'))}
-  `),
-  S('digital','Digital Solutions',`
-    <div class="hero"><h2>From Apps to Digital Solutions 💡</h2><p><span class="tag n">NEW</span> You’re no longer limited to a mobile app! Build any working digital solution that solves a real problem in your community.</p></div>
-    ${card('What counts as a digital solution?','<ul><li>📱 A mobile app (still welcome!)</li><li>🌐 A web app. <b>Websites that are not interactive are NOT eligible.</b></li><li>🧩 A browser extension or plugin</li><li>🤖 A chatbot or AI assistant (WhatsApp, Telegram, a website…)</li><li>💬 An SMS or voice-based tool</li><li>📊 A data dashboard</li><li>⚙️ An automated workflow or AI agent</li><li>🐱 A Scratch project <b>(Beginner division only)</b></li><li>🧪 A Code.org App Lab project</li><li>🦾 A coded Robot / Drone / Gadget</li></ul>',{isNew:true})}
-    ${card('What stayed the same','<ul><li>Your solution must involve <b>coding and/or AI</b> to solve a <b>real problem</b>.</li><li>It must be <b>tested with real users</b>.</li><li>It must <b>work</b>.</li></ul>')}
-    ${card('What’s new: choose your format and explain why','<ul><li>You pick the format that best fits your problem and your users.</li><li>Then you explain <b>why that format is the right choice</b> (this goes in your video!).</li></ul>'+say('We chose a chatbot because our users already use WhatsApp every day.'),{isNew:true})}
-  `),
-  S('start','1 · Start',`
-    <div class="hero"><h2>Step 1: Start 🚀</h2><p>The quick part! Do this first.</p></div>
-    ${card('Honor Code','<ul><li>Every team member agrees to the Honor Code.</li><li>It means the work is truly yours and you were honest and respectful.</li></ul>')}
-    ${card('Project Name','<ul><li>Pick a name that tells people what your solution does.</li><li>Short, clear and easy to remember.</li></ul>')}
-    ${card('Team Photo <span class="tag">OPTIONAL</span>','<ul><li>A fun photo of your whole team. Not required, but it makes your page feel personal!</li></ul>')}
-  `),
-  S('video','2 · Video',`
-    <div class="hero"><h2>Step 2: Your Video 🎬</h2><p>ONE video, <b>4 minutes max</b>. It replaces the old pitch + technical videos.</p></div>
-    ${card('Rules for sharing','<ul><li>Upload to <b>YouTube or Vimeo</b>.</li><li>Must be <b>unlisted or public</b>. Private videos can’t be judged!</li><li>Not speaking English? <b>English subtitles are required.</b> We recommend them for everyone.</li><li><i>Coming soon:</i> Canva link and YouTube Shorts options.</li></ul>')}
-    <h3 style="color:var(--deep)">What your video must show (tap each):</h3>
-    ${card('1. Why the problem matters to you + your research','<ul><li>Your personal story: why do YOU care?</li><li>What did you read, watch or learn? Who did you talk to?</li></ul>'+say('I chose this problem because…, and I learned that…'))}
-    ${sr?card('2. Your problem as a SYSTEM','<ul><li>What <b>causes</b> it?</li><li><b>Who is affected</b>?</li><li>How do different factors <b>connect</b>? (A map or diagram helps!)</li></ul>',{isNew:true}):''}
-    ${card((sr?'3':'2')+'. How your solution works + why this format','<ul><li>Show a short demo.</li><li>Why an app / website / etc.? Why is it the best fit for your users?</li></ul>')}
-    ${card((sr?'4':'3')+'. Evidence of user feedback','<ul><li>Show real people trying it: quotes, survey results, photos (with permission).</li></ul>')}
-    ${sr?card('5. Key Business Canvas elements','<ul><li>A quick overview: who are your customers, what value do you give, how will it keep going?</li></ul>',{isNew:true}):''}
-    ${card((sr?'6':'4')+'. What you built, tools used, and why','<ul><li>Name your platform / language and the reason you chose it.</li></ul>',{isNew:true})}
-    ${card((sr?'7':'5')+'. 2+ iterations with specific examples','<ul><li>Version 1 → what users said → Version 2 → what got better.</li><li>Use before/after screenshots!</li></ul>')}
-    ${card((sr?'8':'6')+'. Your debugging process','<ul><li>Show one bug, how you found it, and how you fixed it.</li></ul>')}
-    ${card((sr?'9':'7')+'. Metrics / evidence it works','<ul><li>Numbers beat opinions: “8 of 10 testers finished the task in under a minute.”</li></ul>')}
-    ${tip('Plan roughly 30 seconds per section so you stay under 4 minutes!')}
-    <div class="card"><button onclick="this.parentNode.classList.toggle('open')">⏱ Practice timer</button><div class="body"><div class="timer" id="tm">4:00</div><div class="step-btns" style="justify-content:center;gap:12px"><button onclick="tmStart()">Start</button><button onclick="tmReset()">Reset</button></div></div></div>
-  `),
-  S('tech','3 · Technical Work',`
-    <div class="hero"><h2>Step 3: Technical Work 💻</h2><p>Tell us what you built with, then submit code and/or a link.</p></div>
-    <table>
-      <tr><th>Solution Type</th><th>Code (File Upload)</th><th>Active Link</th></tr>
-      <tr><td>App Inventor</td><td>.aia file</td><td>N/A</td></tr>
-      <tr><td>Thunkable</td><td>N/A</td><td>Project detail page link</td></tr>
-      <tr><td>Mobile App (other)</td><td>.zip</td><td>App store page (if any)</td></tr>
-      <tr><td>Web App</td><td>.zip</td><td>Live interactive URL</td></tr>
-      <tr><td>Browser Extension / Plugin</td><td>.zip</td><td>Store link or hosted demo</td></tr>
-      <tr><td>Chatbot / AI Assistant</td><td>.zip</td><td>Live access link</td></tr>
-      <tr><td>SMS / Voice Tool</td><td>.zip</td><td>Web sandbox or demo phone number</td></tr>
-      <tr><td>Data Dashboard</td><td>.zip</td><td>Live dashboard URL</td></tr>
-      <tr><td>Automated Workflow / AI Agent</td><td>.zip</td><td>Live access link or hosted UI</td></tr>
-      <tr><td>Code.org App Lab</td><td>N/A</td><td>studio.code.org project link</td></tr>
-      <tr><td>Robot / Drone / Gadget</td><td>.zip</td><td>or a URL (either one)</td></tr>
-    </table>
-    ${tip('<b>Bonus:</b> include simple instructions (and demo login if needed) in the .zip or comments so judges can test your solution.')}
-  `),
-  S('written','4 · Written',`
-    <div class="hero"><h2>Step 4: Written Components ✍️</h2><p>Tap each one to see the word limit and what to include.</p></div>
-    ${card('Project Description <span class="tag">max 100 words</span>','<ul><li>What problem are you solving?</li><li>What is your solution?</li></ul>'+say('Many [users] struggle with [problem]. Our [solution] helps by [how].'))}
-    ${card('Ethical issues <span class="tag">max 150 words</span>','<ul><li>Explain <b>two or more</b> ethical issues you considered.</li><li>Ideas: data privacy, accessibility, energy use, algorithmic bias, inaccuracy, environmental impact, unintended consequences, harm to particular groups.</li><li>How did you make your solution safe and responsible?</li></ul>',{isNew:true})}
-    ${card('Accuracy of your information <span class="tag">max 100 words</span>','<ul><li>How did you make sure your information was right?</li><li>If you used AI: how did you double-check it?</li><li>Give <b>one specific example</b> of how you evaluated a source.</li></ul>')}
-    ${card('How you built it','<ul><li>List <b>all</b> resources: sources, tools, AI systems.</li><li>Say how each one helped.</li></ul>')}
-    ${!sr?card('User Adoption: testing <span class="tag">max 300 words</span>','<ul><li>How many users tested it?</li><li>What feedback did they share?</li><li>What did you change because of it?</li></ul>'):''}
-    ${!sr?card('User Adoption: first-year plan <span class="tag">max 300 words</span>','<ul><li>How will you get people to use it in year one?</li><li>Which communities will you focus on?</li></ul>'):''}
-    ${card('Learning Reflection <span class="tag">max 200 words</span>','<ul><li>How did your understanding of the problem change?</li><li>One important skill you learned</li><li>Challenges you overcame and how</li><li>What you’d do differently next time</li></ul>')}
-    ${sr?card('Business Canvas <span class="tag">upload doc or PDF</span>','<ul><li>Upload your completed business canvas as a Doc or PDF.</li></ul>'):''}
-    <div class="card"><button onclick="this.parentNode.classList.toggle('open')">📝 Word counter</button><div class="body"><textarea id="wc" rows="5" style="width:100%;border:2px solid var(--lav);border-radius:12px;padding:10px;font:inherit" placeholder="Paste a draft here…" oninput="wcCount()"></textarea>
-    <p>Words: <b id="wcn">0</b> &nbsp; Limit: <select id="wcl" onchange="wcCount()"><option value="100">100</option><option value="150">150</option><option value="200">200</option><option value="300">300</option></select> <span id="wcm"></span></p></div></div>
-  `),
-  S('check','5 · Checklist',`
-    <div class="hero"><h2>Final Checklist ✅</h2><p>Click each item as your team finishes it. Watch the bar at the top fill up!</p></div>
-    <div id="cl"></div>
-  `)];
-}
-
-function checklist(){
-  const sr=div==='senior';
-  const items=[
-   ['Honor Code agreed','Start'],['Project name chosen','Start'],
-   ['Video is 4 minutes or less','Video'],['Video uploaded as unlisted or public (YouTube / Vimeo)','Video'],
-   ['Video shows why the problem matters + research','Video'],
-   ...(sr?[['Video explains the problem as a system','Video']]:[]),
-   ['Video shows how the solution works + why this format','Video'],['Video shows user feedback','Video'],
-   ...(sr?[['Video overviews key business canvas elements','Video']]:[]),
-   ['Video shows what you built + tools + why','Video'],['Video shows 2+ iterations','Video'],
-   ['Video shows debugging process','Video'],['Video shows metrics / evidence it works','Video'],
-   ['English subtitles added (if needed)','Video'],
-   ['Platform / language listed','Technical'],['Code file and/or active link submitted','Technical'],
-   ['Project description (100 words max)','Written'],['Ethical issues (150 words max)','Written'],
-   ['Accuracy answer (100 words max)','Written'],['How you built it: all resources listed','Written'],
-   ...(!sr?[['User adoption: testing (300 words max)','Written'],['User adoption: first-year plan (300 words max)','Written']]:[]),
-   ['Learning reflection (200 words max)','Written'],
-   ...(sr?[['Business canvas uploaded (doc or PDF)','Written']]:[])
+   ['The problem, why it matters, and your SDG',['Clearly state the problem and why it matters to your team <b>and the community</b>.','Share insights gathered <b>directly from the people most affected</b>.','Name <b>one United Nations Sustainable Development Goal</b> your project addresses.'],'This problem matters because… People affected told us… Our project supports UN SDG #…'],
+   [sr?'Research: the problem as a system':'The research you did',sr?['What <b>causes</b> the problem?','<b>Who is affected</b>?','How do different factors <b>influence each other</b>? (A simple diagram helps.)','Reference your <b>valid sources</b>.']:['Explain the research you did to understand the problem.','Reference your <b>valid sources</b> on screen.'],null,sr],
+   ['1–2 key features that solve the problem',['Show the viewer 1–2 key features.','Convince them the digital solution really solves the problem.']],
+   ['Why this format and technology (and the alternatives)',['Why does the format/technology serve your target users well?','Show how you <b>compared existing alternatives</b> against your solution.'],'We compared three existing apps and found they didn’t support…'],
+   ['Demo of the working parts',['A live demonstration of the parts that actually work.']],
+   ['Users, testing and metrics',['<b>Who</b> are your end users?','<b>How</b> was it tested with them? (Ideally show video footage.)','What <b>metrics or evidence</b> showed it worked?'],'8 of 10 testers finished the task in under a minute.'],
+   ['How you built 1–2 key features',['What tools and technologies did you use (AI-assisted or not)?','Why did you choose them?','How did you <b>verify the features work</b>?','What was your <b>debugging process</b>?']],
+   ['2+ iterations and how feedback changed your solution',['Show 2+ versions and your iterative process.','Specific improvements from testing, user feedback and technical refinement (include <b>prompt engineering</b> if used).','Use footage, before/after comparisons or demonstrated iterations.']],
+   ...(sr?[['Business model and financial plans',['Briefly explain your business model.','How will you launch and maintain your company?']]]:[])
   ];
-  const saved=JSON.parse(localStorage.getItem('tn-'+div)||'{}');
-  document.getElementById('cl').innerHTML=items.map((it,i)=>`<label class="chk ${saved[i]?'done':''}"><input type="checkbox" ${saved[i]?'checked':''} onchange="tick(${i},this)"><span>${it[0]}<small>${it[1]}</small></span></label>`).join('');
-  window._n=items.length;updateProg();
 }
-function tick(i,el){
-  const k='tn-'+div,s=JSON.parse(localStorage.getItem(k)||'{}');s[i]=el.checked;localStorage.setItem(k,JSON.stringify(s));
-  el.closest('.chk').classList.toggle('done',el.checked);updateProg();
+function writtenItems(){
+  const sr=st.age==='senior',jr=st.age==='junior';
+  const w=[
+   ['Project Description',100,['A compelling description that clearly states the <b>problem</b> and the <b>solution</b>.']],
+   ['Ethical Considerations',150,['Explain how ethical considerations <b>shaped specific design or technical decisions</b>.','Address <b>two or more</b> of: data privacy, accessibility, energy consumption, algorithmic bias, inaccuracy, environmental impact, unintended consequences, harm to particular groups.'],true],
+   ['Verifying Your Information',100,['Your approach to verifying information.','<b>Specific examples</b> of evaluating sources.','If you used AI: how you assessed and responded to its outputs.']],
+   ['Resources, Tools and AI Systems','unlimited',['Document <b>all</b> resources, tools and AI systems used.','Describe how <b>each one contributed</b> and any <b>limitations</b> you ran into.']]
+  ];
+  if(jr){w.push(['User Adoption: Testing',null,['How many users tested your solution?','What feedback did they share?','How did the team respond to it?']]);
+        w.push(['User Adoption: First-Year Plan',null,['A <b>realistic plan</b> to reach new users in year one.','Which channels or communities will you target, and <b>why</b>?']]);}
+  w.push(['Learning Reflection',200,['What you learned, including how you overcame challenges.','What you would do differently.','How your understanding of the problem changed as you built and tested.','The most important skill or insight you gained.']]);
+  return w;
 }
-function updateProg(){
-  const s=JSON.parse(localStorage.getItem('tn-'+div)||'{}');
-  const n=Object.values(s).filter(Boolean).length,t=window._n||1,p=Math.round(n/t*100);
-  document.getElementById('fill').style.width=p+'%';
-  document.getElementById('pct').textContent=p+'% ready to submit';
-  if(p===100&&!window._c){window._c=1;party()}
-  if(p<100)window._c=0;
+const canvasRubric=[
+ ['Problem, solution and value proposition',['Concisely explain the problem, solution and value proposition.','Include how you integrated feedback or advice from a <b>business professional or entrepreneur</b>.']],
+ ['Market research',['Clearly identify <b>competitors and complementary solutions</b>.','Define your <b>target market</b>.','Outline strategies to reach and serve users within existing community systems.']],
+ ['Financial plans',['Realistic <b>cost structure</b> and <b>revenue streams</b>.']]
+];
+function checklistItems(){
+  const o=[['Everyone has a profile with parental consent form','Start'],['Honor Code agreed','Start'],['Project name chosen','Start']];
+  if(st.age==='beginner'){o.push(['Check the Beginner requirements and rubric on Technovation’s site','Beginner'],['Solution built (Scratch is allowed) and tested with real users','Beginner'],['Anything you want judged is in English or has English subtitles','Beginner'],['Original work, with sources cited','Beginner']);return o}
+  o.push(['Video is 4 minutes or less','Video'],['Video uploaded to YouTube/Vimeo as unlisted or public','Video']);
+  videoItems().forEach(v=>o.push([v[0],'Video']));
+  o.push(['English subtitles added (required if not English)','Video'],['Platform / language(s) listed','Technical'],['Code file and/or active link submitted (source code required for mobile and web apps)','Technical'],['Original code written by the team','Technical'],['Instructions for judges added (bonus)','Technical']);
+  writtenItems().forEach(w=>o.push([w[0]+(typeof w[1]==='number'?` (max ${w[1]} words)`:''),'Written']));
+  if(st.age==='senior')o.push(['Business canvas uploaded (doc or PDF)','Business Canvas'],['Canvas includes business professional feedback','Business Canvas'],['Canvas covers competitors, target market, costs and revenue','Business Canvas']);
+  o.push(['All sources and references cited (no plagiarism)','Final'],['Submitted before the deadline','Final']);
+  return o;
 }
-function party(){['🎉','💖','✨','💜','🌸'].forEach((e,j)=>{for(let i=0;i<8;i++){const d=document.createElement('div');d.className='confetti';d.textContent=e;d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}})}
 
-function render(){
-  const secs=sections();
-  document.getElementById('nav').innerHTML=secs.map((s,i)=>`<button class="${i===cur?'on':''}" onclick="go(${i})">${s.title}</button>`).join('');
-  document.getElementById('main').innerHTML=secs.map((s,i)=>`<section class="panel ${i===cur?'on':''}">${s.html}<div class="step-btns"><button ${i===0?'disabled':''} onclick="go(${i-1})">← Back</button><button ${i===secs.length-1?'disabled':''} onclick="go(${i+1})">Next →</button></div></section>`).join('');
-  checklist();
+/* ---------- tabs ---------- */
+const TABS=()=>st.age==='beginner'
+ ?[['overview','🏠 Overview'],['rules','📋 Rules'],['digital','💡 Digital Solutions'],['awards','🎖 Awards'],['check','✅ Checklist'],['dl','⬇️ Downloads']]
+ :[['overview','🏠 Overview'],['rules','📋 Rules'],['digital','💡 Digital Solutions'],['video','🎬 Video'],['tech','💻 Technical'],['written','✍️ Written'],...(st.age==='senior'?[['canvas','📈 Business Canvas']]:[]),['rubric','🏆 How You’re Scored'],['awards','🎖 Awards'],['check','✅ Checklist'],['dl','⬇️ Downloads']];
+
+function renderResult(){
+  const d=DIV[st.age],t=TRK[st.team];
+  document.getElementById('rTitle').textContent=`${d.e} You’re in the ${d.n} Division · ${t.n}`;
+  document.getElementById('rSub').textContent=`Oldest team member is ${d.ages} on August 1, 2027. ${t.d}`;
+  document.getElementById('rPills').innerHTML=`<span class="pill">${d.n} Division</span><span class="pill acc">${t.n}</span><span class="pill">Team of 1–5</span>`;
+  renderTabs();
 }
-function go(i){cur=i;render();window.scrollTo({top:0,behavior:'smooth'})}
-function setDiv(d){div=d;document.getElementById('bJ').classList.toggle('on',d==='junior');document.getElementById('bS').classList.toggle('on',d==='senior');render()}
-function wcCount(){const t=document.getElementById('wc').value.trim(),n=t?t.split(/\s+/).length:0,l=+document.getElementById('wcl').value;document.getElementById('wcn').textContent=n;const m=document.getElementById('wcm');m.textContent=n>l?'⚠️ '+(n-l)+' over!':'✅ good';m.style.color=n>l?'#8a4fd0':'#7b3fc4'}
-let tI,tS=240;
-function tmShow(){document.getElementById('tm').textContent=Math.floor(tS/60)+':'+String(tS%60).padStart(2,'0')}
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=TABS().map(t=>`<button class="${t[0]===st.tab?'on':''}" onclick="st.tab='${t[0]}';renderTabs()">${t[1]}</button>`).join('');
+  const f={overview,rules,digital,video,tech,written,canvas,rubric,awards,check,dl}[st.tab];
+  document.getElementById('tabBody').innerHTML=`<div class="tab">${f()}</div>`;
+  if(st.tab==='check')updateProg();
+}
+
+function overview(){
+  const bg=st.age==='beginner';
+  return `<div class="heart"><b>💜 Submit even if it isn’t perfect!</b> Teams face all kinds of challenges, and not every submission will be perfect. Technovation encourages you to submit what you have. For example, your video doesn’t need to be fully edited. Judges will still give valuable feedback to help you keep improving.</div>
+  <h3>Your roadmap</h3>
+  ${card('1. Register your team',li(['Teams have <b>1–5 members</b>.','You were placed in the <b>'+DIV[st.age].n+' Division</b> (age of oldest member) and the <b>'+TRK[st.team].n+'</b> (team composition).','Both are assigned automatically when you register.']))}
+  ${card('2. Complete every member’s profile',li(['Name, <b>parental consent form</b>, age on Aug 1, 2027, location','Media consent form (optional)','Chapter, Site, Club/Class selection (if applicable)'])+tip('Members under 16 on Aug 1, 2027 need <b>parental approval on file</b> before entering anything identifiable (full name, photo, location).'))}
+  ${card('3. Build a working digital solution',li(['It must use coding and/or AI to solve a real problem.','It must be tested with real users.','Pick the format that fits your users best. See the Digital Solutions tab.']))}
+  ${bg?`<div class="note"><b>Beginner Division:</b> detailed video and written breakdowns on this site are for Junior and Senior, because I only have those rubrics. Check the Beginner requirements on Technovation’s site so you submit exactly what judges expect.<br><br><a href="${RUBRIC}" target="_blank" rel="noopener">Open the judging rubrics ↗</a></div>`
+      :card('4. Submit: video, technical work and written answers',li(['<b>Video</b> (max 4 min): '+videoItems().length+' things to show','<b>Technical work:</b> code and/or active link','<b>Written:</b> '+writtenItems().length+' components'+(st.age==='senior'?', plus a <b>Business Canvas</b> upload':'')]))}
+  ${card('5. Language rules',li(['<b>All written items must be in English.</b>','Video can be in any language, but <b>subtitles are required</b> if it isn’t English (and recommended even if it is).','Buttons, logos and labels in your project can be any language.'])+tip('Judges only score materials in English or with English subtitles.'))}
+  ${card('6. Meet the deadline',li(['For the <b>2026 season</b> the deadline was <b>April 20, 2026 at 5:00 PM PDT</b> and late submissions were not accepted.','Check Technovation’s site for your exact <b>2027</b> deadline.','Extensions are rare: 12-hour extensions only in severe cases (like emergency school closures or extreme weather) and must be requested <b>before</b> the deadline.']))}
+  <p style="text-align:center"><button class="btn" onclick="st.tab='rules';renderTabs()">Start the walkthrough →</button></p>`;
+}
+function rules(){
+  return `<h3>How to participate</h3>
+  ${card('Divisions and tracks',`<table><tr><th>Division</th><th>Age on Aug 1, 2027</th></tr><tr><td>Beginner</td><td>8–12</td></tr><tr><td>Junior</td><td>13–15</td></tr><tr><td>Senior</td><td>16–18</td></tr></table>`+li(['<b>Tracks:</b> Girls or Co-ed, decided automatically by team composition.','<b>Everyone submits the same required materials for their division, no matter the track.</b>']),true)}
+  ${card('Each member’s profile',li(['Name','Parental consent form','Age the member will be on August 1, 2027','Location','Media consent form (optional)','Chapter, Site, Club/Class selection (if applicable)'])+tip('Under 16 on Aug 1, 2027? Parental approval must be on file <b>before</b> entering identifiable info (full name, photo, location details).'))}
+  <h3>Submission rules</h3>
+  ${card('Language',li(['Anything you want judges to review must be in <b>English or have English subtitles</b>.','Your project can have buttons, logos and labels in other languages.','All written items must be in English.']))}
+  ${card('Code and tools',li(['You may use <b>publicly released libraries, example code and tools</b>, but you must also develop <b>original code</b>.','Every submission must include a <b>source code file</b> for mobile and web apps.','Mobile apps may add hardware, wearables or VR, but must still include a <b>mobile app prototype</b>.']))}
+  ${card('Resubmitting a project from past years',li(['Allowed. Include the <b>improvements you made across seasons</b> in your learning journey.']))}
+  <h3>Intellectual property and honesty</h3>
+  ${card('Who owns your work?',`<p>All submissions belong to the submitting team. Students have <b>full ownership</b> of their AI prototype, source code, business plan and videos.</p>`)}
+  ${card('Plagiarism is not tolerated',li(['Plagiarism = knowingly copying other people’s exact ideas, code, apps or business plans and submitting them as your own.','Suspected plagiarism is reviewed by Technovation staff. Plagiarizing another team’s work means <b>disqualification</b>.','Using code from <b>open-source libraries</b> is fine.','<b>Always cite references</b> for research, facts and statistics.','Not sure? <b>Ask the owner for permission.</b>'])+tip('Learn more in the “Copyrights and Wrongs” section of Technovation’s Internet Safety training.'))}
+  <div class="note">⚠️ Judges will <b>only</b> score materials in English or with English subtitles.</div>
+  <p><a href="${RUBRIC}" target="_blank" rel="noopener">Read the full judging rubric ↗</a></p>`;
+}
+function digital(){
+  return `<h3>From apps to digital solutions <span class="tag n">NEW</span></h3><p>Need ideas? <a href="https://www.technovation.org/app-gallery" target="_blank" rel="noopener">Browse the App Gallery ↗</a></p>
+  <p>You’re no longer limited to a mobile app. Build any working digital solution that solves a real problem in your community.</p>
+  ${card('What counts?',li(['📱 Mobile app (still welcome!)','🌐 Web app. <b>Non-interactive websites are NOT eligible.</b>','🧩 Browser extension or plugin','🤖 Chatbot or AI assistant (WhatsApp, Telegram, website…)','💬 SMS or voice-based tool','📊 Data dashboard','⚙️ Automated workflow or AI agent','🐱 Scratch project <b>(Beginner division only)</b>','🧪 Code.org App Lab project','🦾 Coded Robot / Drone / Gadget']),true)}
+  ${card('What stayed the same',li(['It involves <b>coding and/or AI</b> to solve a <b>real problem</b>.','It is <b>tested with real users</b>.','It <b>works</b>.']))}
+  ${card('What’s new: pick a format and explain why',`<p>You choose the format that best fits your problem and your users, then explain why it’s the right choice.</p>`+say('We chose a chatbot because our users already use WhatsApp every day.'),true)}
+  ${st.age==='beginner'?'<div class="note">🐱 As a Beginner team, <b>Scratch projects are allowed</b> for you!</div>':'<div class="note">Scratch projects are for the Beginner division only. Pick another format from the list.</div>'}`;
+}
+function video(){
+  return `<div class="banner" style="background:linear-gradient(135deg,#5b2c9a,#8a5ee0)"><h2>🎬 One video, 4 minutes max</h2><p><span class="tag n">NEW</span> It replaces the separate pitch and technical videos. Items below follow the official ${DIV[st.age].n} rubric.</p></div>
+  ${card('Sharing rules',li(['Upload to <b>YouTube or Vimeo</b>.','Must be <b>unlisted or public</b>. Private videos can’t be judged.','Not in English? <b>English subtitles required.</b>','Coming soon: Canva link and YouTube Shorts options.','It’s OK if it isn’t fully edited!']))}
+  <h3>Your video must show (tap each):</h3>
+  ${videoItems().map((v,i)=>card((i+1)+'. '+v[0],li(v[1])+(v[2]?say(v[2]):''),v[3])).join('')}
+  ${tip('About 25–30 seconds per section keeps you under 4 minutes!')}
+  ${card('⏱ Practice timer','<div class="timer" id="tm">4:00</div><p style="text-align:center"><button class="btn" onclick="tmStart()">Start</button> <button class="btn ghost" onclick="tmReset()">Reset</button></p>')}`;
+}
+function tech(){
+  return `<h3>Technical work 💻</h3><p>Tell Technovation which language(s) or platform(s) you used, then submit code and/or an active link:</p>
+  <table><tr><th>Solution type</th><th>Code (upload)</th><th>Active link</th></tr>
+  <tr><td>App Inventor</td><td>.aia file</td><td>N/A</td></tr><tr><td>Thunkable</td><td>N/A</td><td>Project detail page link</td></tr>
+  <tr><td>Mobile app (other)</td><td>.zip</td><td>App store page (if any)</td></tr><tr><td>Web app</td><td>.zip</td><td>Live interactive URL</td></tr>
+  <tr><td>Browser extension / plugin</td><td>.zip</td><td>Store link or hosted demo</td></tr><tr><td>Chatbot / AI assistant</td><td>.zip</td><td>Live access link</td></tr>
+  <tr><td>SMS / voice tool</td><td>.zip</td><td>Web sandbox or demo phone number</td></tr><tr><td>Data dashboard</td><td>.zip</td><td>Live dashboard URL</td></tr>
+  <tr><td>Automated workflow / AI agent</td><td>.zip</td><td>Live access link or hosted UI</td></tr><tr><td>Code.org App Lab</td><td>N/A</td><td>studio.code.org project link</td></tr>
+  <tr><td>Robot / drone / gadget</td><td>.zip</td><td>or a URL (either)</td></tr></table>
+  ${tip('<b>Thunkable AI projects:</b> share the preview URL (ai.thunkable.com/…) instead of a public project page.')}
+  ${tip('<b>Bonus:</b> include basic instructions (and demo login if needed) in the .zip or comments so judges can test your solution.')}
+  ${card('Reminders',li(['You may use public libraries and example code, but you must write <b>original code</b> too.','Source code file is required for mobile and web apps.']))}`;
+}
+function written(){
+  return `<h3>Written components ✍️</h3><p>Tap each one for the word limit and what judges look for. All written items must be in English.</p>
+  ${writtenItems().map(w=>card(w[0]+(w[1]?` <span class="tag">${typeof w[1]==='number'?'max '+w[1]+' words':w[1]}</span>`:''),li(w[2]),w[3])).join('')}
+  ${card('📝 Word counter',`<textarea id="wc" rows="5" style="width:100%;border:2px solid var(--lav);border-radius:12px;padding:10px;font:inherit" placeholder="Paste a draft here…" oninput="wcCount()"></textarea><p>Words: <b id="wcn">0</b> &nbsp; Limit: <select id="wcl" onchange="wcCount()"><option>100</option><option>150</option><option>200</option></select> <span id="wcm"></span></p>`)}`;
+}
+function canvas(){
+  return `<h3>Business Canvas 📈 <span class="tag">upload a Doc or PDF</span></h3><p>Judges score three things. Tap each to see what to include.</p>
+  ${canvasRubric.map(c=>card(c[0],li(c[1]))).join('')}
+  ${tip('The Business Plan is now a short <b>Business Canvas</b>: value proposition, target market and financial plans. Use the <a href="https://docs.google.com/document/d/1Wh82j11aW0VkqzADimacpKXI6ffHPPcaWD_NgETQ3ZU/edit?usp=sharing" target="_blank" rel="noopener">official template ↗</a> or our starter in Downloads.')}`;
+}
+function rubric(){
+  const sr=st.age==='senior';
+  return `<h3>How judges score your ${DIV[st.age].n} submission 🏆</h3>
+  <p>Every criterion is scored from 1 to 5:</p>
+  <div class="scale"><span><b>1</b> Not there / missing</span><span><b>2</b> Getting there</span><span><b>3</b> Average</span><span><b>4</b> Good</span><span><b>5</b> Amazing</span></div>
+  ${card('Written score',li(writtenItems().map(w=>w[0])))}
+  ${card('Video score',li(videoItems().map(v=>v[0])))}
+  ${sr?card('Business Canvas score',li(canvasRubric.map(c=>c[0]))):''}
+  <p>Total score = Written + Video${sr?' + Business Canvas':''}.</p>
+  ${tip('Use this page as your self-check: could a judge find each item in your submission?')}
+  <p><a href="${LINKS[st.age]}" target="_blank" rel="noopener">Read the official ${DIV[st.age].n} rubric ↗</a></p>`;
+}
+function awards(){
+  const g=st.team==='girls';
+  return `<h3>Judging and awards 🎖</h3>
+  ${card('How judging works',li(['Submit through your profile on <b>my.technovation.org</b>.','<b>Quarterfinals:</b> judged online or in person at Regional Pitch Events.','<b>Semifinals:</b> all teams judged online. Finalist and Regional Honors teams are chosen and announced at the Global Celebration.',g?'<b>Girls Track final:</b> judged at World Summit, with 1 Grand Prize Winner per division.':'<b>Mixed Track:</b> this is the inaugural 2027 cohort. Honors beyond finalist prizes will be decided in June or July 2027.']),true)}
+  ${g?card('Finalists (Girls Track)',li(['15 Finalist teams worldwide: 3 Beginner, 5 Junior, 7 Senior.','Regions: Africa, Asia & Oceania, Europe, North America, Latin America.','<b>$500 per person</b> educational stipend.','Free travel and accommodation to World Summit for all team members (worth over $10,000 per team).','3 Grand Prize Winners (one per division) get <b>$750 per person</b> instead.'])):card('Finalists (Mixed Track)','<p>The number of finalist teams and regional slots will be set after submissions close in May 2027. Stay tuned.</p>')}
+  ${card('Regional Honors',li(['30 teams in 2027, awarded per region, division and track.','<b>$250 per person</b> educational stipend.']))}
+  <p><a href="https://technovationchallenge.org/award-structure/" target="_blank" rel="noopener">Official award structure ↗</a></p>`;
+}
+function check(){
+  return `<h3>Final checklist ✅</h3><div class="bar"><i id="fill"></i></div><p id="pct" style="text-align:right;margin:0 0 12px;font-weight:600;color:var(--purple)"></p>
+  ${checklistItems().map((c,i)=>`<label class="chk ${sv()[i]?'done':''}"><input type="checkbox" ${sv()[i]?'checked':''} onchange="tick(${i},this)"><span>${c[0]}<small>${c[1]}</small></span></label>`).join('')}`;
+}
+const key=()=>'tn-'+st.age;
+const sv=()=>JSON.parse(localStorage.getItem(key())||'{}');
+function tick(i,el){const s=sv();s[i]=el.checked;localStorage.setItem(key(),JSON.stringify(s));el.closest('.chk').classList.toggle('done',el.checked);updateProg()}
+function updateProg(){const n=Object.values(sv()).filter(Boolean).length,t=checklistItems().length,p=Math.round(n/t*100);
+  document.getElementById('fill').style.width=p+'%';document.getElementById('pct').textContent=p+'% ready to submit';
+  if(p===100&&!window._c){window._c=1;['🎉','💜','✨','🌸'].forEach(e=>{for(let i=0;i<8;i++){const d=document.createElement('div');d.className='cf';d.textContent=e;d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}})}
+  if(p<100)window._c=0}
+
+/* ---------- downloads (generated in the browser) ---------- */
+function doc(title,body){return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:Calibri,Arial;color:#32224d}h1{color:#7b3fc4}h2{color:#3f1d6e;border-bottom:2px solid #c9b6f2}td{border:1px solid #c9b6f2;padding:8px;vertical-align:top}.box{height:90px}</style></head><body><h1>${title}</h1>${body}</body></html>`}
+function save(name,html){const b=new Blob(['\ufeff'+html],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.doc';document.body.appendChild(a);a.click();a.remove()}
+function dChecklist(){const g={};checklistItems().forEach(c=>(g[c[1]]=g[c[1]]||[]).push(c[0]));
+  save(`${DIV[st.age].n} Submission Checklist`,doc(`${DIV[st.age].n} Division Submission Checklist`,`<p>Division: ${DIV[st.age].n} (${DIV[st.age].ages}) · ${TRK[st.team].n}</p>`+Object.entries(g).map(([k,v])=>`<h2>${k}</h2>`+v.map(x=>`<p>☐ ${x}</p>`).join('')).join('')))}
+function dVideo(){const rows=videoItems().map((v,i)=>`<tr><td>${i+1}</td><td><b>${v[0]}</b><br>${v[1].map(strip).join('<br>')}</td><td>~25 sec</td><td class="box"></td></tr>`).join('');
+  save('Video Storyboard Planner',doc('Video Storyboard Planner (4 minutes max)','<p>Upload as <b>unlisted or public</b> on YouTube/Vimeo. Add English subtitles if needed.</p><table width="100%"><tr><td><b>#</b></td><td><b>Section (from the rubric)</b></td><td><b>Time</b></td><td><b>What we say and show / who speaks</b></td></tr>'+rows+'</table>'))}
+function dWritten(){save('Written Answers Worksheet',doc('Written Answers Worksheet',writtenItems().map(w=>`<h2>${w[0]} ${typeof w[1]==='number'?`(max ${w[1]} words)`:''}</h2><ul>${w[2].map(x=>`<li>${strip(x)}</li>`).join('')}</ul><p>Draft:</p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p>`).join('')))}
+function dCanvas(){const b=['Problem, solution and value proposition (include business professional feedback)','Competitors and complementary solutions','Target market','How we reach and serve users in existing community systems','Cost structure','Revenue streams','Key resources and partners'];
+  save('Business Canvas Starter',doc('Business Canvas Starter Template','<p>A starter layout based on what judges score. Fill it in, then save as Doc or PDF to upload.</p><table width="100%">'+b.map(x=>`<tr><td width="38%"><b>${x}</b></td><td class="box"></td></tr>`).join('')+'</table>'))}
+function dFeedback(){save('User Testing Log',doc('User Testing Log','<p>Record every test: how many users, what they said, and what you changed.</p><table width="100%"><tr><td><b>User (age/role)</b></td><td><b>What they tried</b></td><td><b>Feedback</b></td><td><b>What we changed</b></td></tr>'+'<tr><td class="box"></td><td></td><td></td><td></td></tr>'.repeat(8)+'</table><h2>Iterations</h2><table width="100%"><tr><td><b>Version</b></td><td><b>What improved (specific example)</b></td><td><b>Evidence/metric</b></td></tr>'+'<tr><td class="box"></td><td></td><td></td></tr>'.repeat(4)+'</table><h2>Sources and tools used</h2><table width="100%"><tr><td><b>Resource / tool / AI</b></td><td><b>How it helped</b></td><td><b>Limitations</b></td></tr>'+'<tr><td class="box"></td><td></td><td></td></tr>'.repeat(5)+'</table>'))}
+function dl(){
+  const bg=st.age==='beginner';
+  const items=[['📋','Submission Checklist','A printable checklist for the '+DIV[st.age].n+' Division.','dChecklist()']];
+  if(!bg){items.push(['🎬','Video Storyboard Planner','Section-by-section plan based on the rubric, sized for 4 minutes.','dVideo()'],['✍️','Written Answers Worksheet','Every written question with its word limit and prompts.','dWritten()'],['🧪','Testing, Iteration & Sources Log','Track feedback, 2+ iterations, and every tool/AI you used.','dFeedback()']);}
+  if(st.age==='senior')items.push(['📈','Business Canvas Starter','Fill-in template covering what judges score (save as Doc/PDF).','dCanvas()']);
+  return `<h3>Downloads ⬇️</h3><p>Files open in Word or Google Docs. Make a copy for each team.</p><div class="grid">
+  ${items.map(i=>`<div class="dl"><h4>${i[0]} ${i[1]}</h4><p>${i[2]}</p><button onclick="${i[3]}">Download .doc</button></div>`).join('')}
+  <div class="dl"><h4>🏆 Official ${DIV[st.age].n} Rubric</h4><p>The exact criteria judges score.</p><a href="${LINKS[st.age]}" target="_blank" rel="noopener">Open on Technovation ↗</a></div>
+  <div class="dl"><h4>🖼 App Gallery</h4><p>Browse real projects from past Technovation teams for inspiration.</p><a href="https://www.technovation.org/app-gallery" target="_blank" rel="noopener">Open App Gallery ↗</a></div><div class="dl"><h4>🌐 Technovation Website</h4><p>Curriculum, registration and the latest updates.</p><a class="alt" href="${SITE}" target="_blank" rel="noopener">Visit ↗</a></div></div>`;
+}
+function wcCount(){const t=document.getElementById('wc').value.trim(),n=t?t.split(/\s+/).length:0,l=+document.getElementById('wcl').value;document.getElementById('wcn').textContent=n;const m=document.getElementById('wcm');m.textContent=n>l?'⚠️ '+(n-l)+' over':'✅ good'}
+let tI,tS=240;const tmShow=()=>{const e=document.getElementById('tm');if(e)e.textContent=Math.floor(tS/60)+':'+String(tS%60).padStart(2,'0')};
 function tmStart(){clearInterval(tI);tI=setInterval(()=>{if(tS>0){tS--;tmShow()}else clearInterval(tI)},1000)}
 function tmReset(){clearInterval(tI);tS=240;tmShow()}
-document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight'&&cur<6)go(cur+1);if(e.key==='ArrowLeft'&&cur>0)go(cur-1)});
-render();
 </script>
 </body>
 </html>
+
