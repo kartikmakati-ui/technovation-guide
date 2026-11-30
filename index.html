@@ -82,6 +82,16 @@ tr:nth-child(even) td{background:var(--lavbg)}
     <p style="font-weight:700;color:var(--purple);margin-bottom:8px">💜 GirlBytes Club</p>
     <h1>Ready to <span>submit to Technovation</span>?</h1>
     <p>Answer two quick questions and we’ll show you your division, your track, exactly what to submit, how judges score it, and guides you can download.</p>
+    <div id="acct" style="max-width:420px;margin:0 auto 18px;background:#fff;border-radius:18px;padding:18px;box-shadow:0 6px 22px #7b3fc41f;text-align:left">
+      <div id="acctIn">
+        <b style="color:var(--deep)">Create your team profile</b>
+        <p style="margin:4px 0 10px;font-size:14px;color:#5a4680">Saves your checklist progress on this device. Use a nickname or team name, not your full name.</p>
+        <input id="aNick" placeholder="Nickname" maxlength="30" aria-label="Nickname" style="width:100%;padding:10px;border:2px solid var(--lav);border-radius:10px;margin-bottom:8px;font:inherit">
+        <input id="aTeam" placeholder="Team name" maxlength="40" aria-label="Team name" style="width:100%;padding:10px;border:2px solid var(--lav);border-radius:10px;margin-bottom:10px;font:inherit">
+        <button class="btn" style="font-size:16px;padding:10px 24px" onclick="saveAcct()">Save profile</button>
+      </div>
+      <div id="acctOut" style="display:none"></div>
+    </div>
     <button class="btn" onclick="show('v-age')">Let’s go →</button>
   </div>
 </section>
@@ -292,7 +302,13 @@ function check(){
   return `<h3>Final checklist ✅</h3><div class="bar"><i id="fill"></i></div><p id="pct" style="text-align:right;margin:0 0 12px;font-weight:600;color:var(--purple)"></p>
   ${checklistItems().map((c,i)=>`<label class="chk ${sv()[i]?'done':''}"><input type="checkbox" ${sv()[i]?'checked':''} onchange="tick(${i},this)"><span>${c[0]}<small>${c[1]}</small></span></label>`).join('')}`;
 }
-const key=()=>'tn-'+st.age;
+const prof=()=>JSON.parse(localStorage.getItem('tn-profile')||'null');
+function saveAcct(){const n=aNick.value.trim(),t=aTeam.value.trim();if(!n){aNick.focus();return}localStorage.setItem('tn-profile',JSON.stringify({n,t}));showAcct()}
+function signOut(){localStorage.removeItem('tn-profile');showAcct()}
+function showAcct(){const p=prof();acctIn.style.display=p?'none':'';acctOut.style.display=p?'':'none';
+  if(p)acctOut.innerHTML=`<b style="color:var(--deep)">Welcome back, ${p.n.replace(/[<>&]/g,'')}! 💜</b><p style="margin:4px 0 8px;color:#5a4680">${p.t?'Team: '+p.t.replace(/[<>&]/g,'')+' · ':''}GirlBytes</p><button class="btn ghost" style="font-size:14px;padding:6px 16px" onclick="signOut()">Switch profile</button>`}
+showAcct();
+const key=()=>'tn-'+(prof()?prof().n.toLowerCase()+'-':'')+st.age;
 const sv=()=>JSON.parse(localStorage.getItem(key())||'{}');
 function tick(i,el){const s=sv();s[i]=el.checked;localStorage.setItem(key(),JSON.stringify(s));el.closest('.chk').classList.toggle('done',el.checked);updateProg()}
 function updateProg(){const n=Object.values(sv()).filter(Boolean).length,t=checklistItems().length,p=Math.round(n/t*100);
